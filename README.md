@@ -1,15 +1,68 @@
-> Why do I have a folder named ".expo" in my project?
+# UniEvent - College Event Management System
 
-The ".expo" folder is created when an Expo project is started using "expo start" command.
+## Overview
+**UniEvent** is a smart mobile and web application designed to simplify how college events are managed and attended. It bridges the gap between Club Leads, Admin, and Students. The app allows Clubs to organize events efficiently with automated tools, and helps Students stay updated and engaged via a gamified platform.
 
-> What do the files contain?
+Simply put: It's a single place for all college activities, attendance, and rewards.
 
-- "devices.json": contains information about devices that have recently opened this project. This is used to populate the "Development sessions" list in your development builds.
-- "packager-info.json": contains port numbers and process PIDs that are used to serve the application to the mobile device/simulator.
-- "settings.json": contains the server configuration that is used to serve the application manifest.
+## Key Features
 
-> Should I commit the ".expo" folder?
+### For Students:
+- **Unified Feed**: See all upcoming workshops, fests, and seminars in one scrollable list.
+- **One-Tap Calendar Sync**: Add events to your personal Google Calendar with a single click.
+- **QR Check-in**: Scan QR codes at venues to mark attendance instantly.
+- **Reputation Points**: Earn points for attending events and climb the college leaderboard.
+- **Multi-Account**: secure login with multiple accounts (Personal & Organization) on one device.
 
-No, you should not share the ".expo" folder. It does not contain any information that is relevant for other developers working on the project, it is specific to your machine.
+### For Clubs & Admin:
+- **Smart Event Creation**: Just fill in details, and the system **automatically generates a unique Google Meet link** and attaches it.
+- **Admin Dashboard**: Full control to monitor all events.
+- **Suspend/Ban**: Admins can instantly suspend inappropriate events or users.
+- **Analytics**: Track how many students registered and attended.
 
-Upon project creation, the ".expo" folder is already added to your ".gitignore" file.
+## Technology Stack
+- **Frontend**: React Native (Expo) - Works on Android, iOS, and Web.
+- **Backend**: Firebase (Firestore, Auth, Functions).
+- **Integrations**: Google Calendar API, Google Meet API.
+
+## Project File Structure
+
+```
+TechSprint_Project/
+├── app/                        # Main Frontend Code (Expo)
+│   ├── App.js                  # Entry Point & Navigation Logic
+│   └── src/
+│       ├── components/         # Reusable UI (Cards, Headers, Modals)
+│       ├── screens/            # App Pages (Home, Profile, Create Event)
+│       │   ├── UserFeed.js     # Main Event List
+│       │   ├── ProfileScreen.js# User Profile & Settings
+│       │   ├── QRScanner.js    # Attendance Scanner
+│       │   └── ...
+│       └── lib/                # Logic & Configuration
+│           ├── firebaseConfig.js
+│           ├── AuthContext.js  # Authentication Logic
+│           └── CalendarService.js # Google API integration
+│
+├── cloud-functions/            # Backend Logic (Firebase Functions)
+│   └── index.js                # Server-side triggers
+│
+├── docs/                       # Project Documentation
+└── README.md                   # This file
+```
+
+## How to Run
+
+1.  **Install Dependencies**:
+    ```bash
+    cd app
+    npm install
+    ```
+2.  **Start the App**:
+    ```bash
+    npx expo start
+    ```
+    - Press `w` for Web.
+    - Scan QR code for Android/iOS.
+
+---
+*Built for Hack2Skill GDGC TechSprint.*
